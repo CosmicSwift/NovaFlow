@@ -5,7 +5,7 @@
 
 PROJECT_NAME    := yourname_app
 VERSION         := 1.0.0
-EXT             := .nf
+EXT             := .nvf
 
 # Directories
 SRC_DIR         := src
