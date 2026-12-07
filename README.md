@@ -30,7 +30,7 @@ File Extension : .nf
 3.1 Hello World
 ---------------
 fn main() {
-    print("Hello, NovaFlow!")
+    print("Hello World!")
 }
 
 3.2 Variables and Types
