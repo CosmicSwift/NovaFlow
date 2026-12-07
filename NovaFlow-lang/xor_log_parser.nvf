@@ -1,5 +1,5 @@
-// File: xor_log_parser.nf
-// Language: NovaFlow (.nf / .novaflow)
+// File: xor_log_parser.nvf
+// Language: NovaFlow (.nvf / .novaflow)
 
 module LogParser
 
