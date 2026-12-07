@@ -1,0 +1,26 @@
+library(Rcpp)
+
+# 1. C++ algorithm ("R++") to match and calculate the modified NovaFlow code
+cppFunction('
+std::string transform_novaflow_cpp(std::string special_code) {
+  if (special_code == "flow.parse(XOR_RAW)") {
+    return "cat(\'[NovaFlow] Executing optimized vector flow...\\n\')";
+  }
+  return "stop(\'Unrecognized NovaFlow instruction\')";
+}
+')
+
+# 2. R wrapper: calculates modified code, displays it, and executes it
+run_novaflow_rpp <- function(input_code) {
+  # Calculate the matching modified code via C++
+  modified_code <- transform_novaflow_cpp(input_code)
+  
+  # Show the calculated code in the console before execution
+  cat("Calculated Modified Code:\n  ", modified_code, "\n\n")
+  
+  # Parse and execute the modified R/NovaFlow expression
+  eval(parse(text = modified_code))
+}
+
+# Example usage:
+run_novaflow_rpp("flow.parse(XOR_RAW)")
