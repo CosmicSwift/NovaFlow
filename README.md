@@ -6,7 +6,7 @@
 
 1. OVERVIEW
 --------------------------------------------------------------------------------
-NovaFlow is a modern, spatial-typed programming language engineered for 
+NovaFlow is a flexible, complex spatial-typed programming language engineered for 
 high-throughput data pipelines, concurrent stream processing, and zero-latency 
 system execution. Designed with clean syntax and native pipeline operators, 
 NovaFlow eliminates boilerplate while maintaining predictable memory safety.
