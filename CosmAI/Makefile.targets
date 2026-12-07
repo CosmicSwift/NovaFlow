@@ -1,0 +1,8 @@
+CosmAI:
+	python3 CosmAI/python/cosmai.py "create a hello world NovaFlow program" --language novaflow
+
+cosmai-test:
+	python3 -m unittest discover -s CosmAI/tests -p 'test_*.py'
+
+cosmai-python:
+	python3 CosmAI/python/cosmai.py --help
