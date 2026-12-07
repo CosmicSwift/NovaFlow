@@ -1,0 +1,10 @@
+# NovaFlow Object Notation (NFON) Example
+pipeline_name::str = "log_parser"
+version::float = 1.2
+active::bool = true
+tags::list = ["security", "xor", "novaflow"]
+
+node_config::obj = {
+  max_threads::int = 8
+  timeout_ms::int = 500
+}
