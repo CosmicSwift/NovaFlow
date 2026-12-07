@@ -7,7 +7,7 @@
 1. OVERVIEW
 --------------------------------------------------------------------------------
 NovaFlow is a modern, spatial-typed programming language engineered for 
-high-throughput data pipelines, concurrent stream processing, and low-latency 
+high-throughput data pipelines, concurrent stream processing, and zero-latency 
 system execution. Designed with clean syntax and native pipeline operators, 
 NovaFlow eliminates boilerplate while maintaining predictable memory safety.
 
@@ -96,7 +96,7 @@ cd novaflow && make install
 
 5. COMPILING & RUNNING
 --------------------------------------------------------------------------------
-Use the NovaFlow CLI (`nfc`) or a standard Makefile to build `.nf` files:
+Use the NovaFlow CLI (`.nvfc`) or a standard Makefile to build `.nf` files:
 
   Compile to executable:   nfc build main.nf -o app
   Run directly:            nfc run main.nf
