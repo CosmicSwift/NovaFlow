@@ -84,7 +84,7 @@ curl -sSf https://get.novaflow-lang.org | sh
 4.2 Mobile (Termux / iSH)
 -------------------------
 # Termux (Android)
-pkg update && pkg install clang make git
+pkg update & pkg install clang make git
 git clone https://github.com/novaflow-lang/novaflow.git
 cd novaflow && make install
 
