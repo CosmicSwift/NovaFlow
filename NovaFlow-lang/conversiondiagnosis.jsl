@@ -1,0 +1,60 @@
+import System.*;
+import System.Diagnostics.*;
+import System.IO.*;
+import System.Windows.Forms.*;
+
+public class NovaFlowUploader
+{
+    private static String quoteArgument(String value)
+    {
+        return "\"" + value.replace("\"", "\\\"") + "\"";
+    }
+
+    public static void main(String[] args)
+    {
+        OpenFileDialog picker = new OpenFileDialog();
+        picker.set_Title("Choose a source file to import");
+        picker.set_Filter(
+            "Source files|*.py;*.c;*.h;*.cpp;*.java;*.js;*.ts;*.cs;*.txt|" +
+            "All files|*.*");
+
+        if (picker.ShowDialog() != DialogResult.OK)
+        {
+            return;
+        }
+
+        String input = picker.get_FileName();
+        String output = Path.ChangeExtension(input, ".nf");
+
+        try
+        {
+            ProcessStartInfo start = new ProcessStartInfo();
+            start.set_FileName("nf_import.exe");
+            start.set_Arguments(
+                quoteArgument(input) + " " + quoteArgument(output));
+            start.set_UseShellExecute(false);
+
+            Process process = Process.Start(start);
+            process.WaitForExit();
+
+            if (process.get_ExitCode() == 0)
+            {
+                MessageBox.Show(
+                    "NovaFlow file created:\n" + output,
+                    "Import complete");
+            }
+            else
+            {
+                MessageBox.Show(
+                    "The converter failed. Check the input file and console output.",
+                    "Import failed");
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                "Could not start nf_import.exe:\n" + ex.get_Message(),
+                "Import error");
+        }
+    }
+      }
