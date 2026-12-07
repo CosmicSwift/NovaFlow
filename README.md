@@ -79,18 +79,18 @@ fn main() {
 --------------------------------------------------------------------------------
 4.1 Desktop (Linux / macOS / Windows WSL)
 -----------------------------------------
-curl -sSf https://get.novaflow-lang.org | sh
+curl -sSf git clone https://github.com/CosmicSwift/NovaFlow/tree/main/NovaFlow-lang/NovaFlow.git | sh
 
 4.2 Mobile (Termux / iSH)
 -------------------------
 # Termux (Android)
 pkg update & pkg install clang make git
-git clone https://github.com/novaflow-lang/novaflow.git
+git clone https://github.com/CosmicSwift/NovaFlow/tree/main/NovaFlow-lang/NovaFlow.git
 cd novaflow && make install
 
 # iSH (iOS)
 apk add build-base git
-git clone https://github.com/novaflow-lang/novaflow.git
+git clone https://github.com/CosmicSwift/NovaFlow/tree/main/NovaFlow-lang/NovaFlow.git
 cd novaflow && make install
 
 
