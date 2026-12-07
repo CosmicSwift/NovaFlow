@@ -1,0 +1,12 @@
+{
+  "plexin_version": "1.0",
+  "runtime": "novaflow",
+  "architecture": {
+    "input_dim": 4,
+    "layers": [
+      { "type": "dense", "units": 8, "act": "relu", "weights": [0.12, -0.45], "biases": [0.01] },
+      { "type": "dense", "units": 2, "act": "sigmoid", "weights": [0.33, 0.81], "biases": [0.0] }
+    ]
+  },
+  "targets": ["tensorflow", "typescript", "cpp", "javascript", "swift-accelerate"]
+}
