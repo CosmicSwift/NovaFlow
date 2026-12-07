@@ -1,7 +1,7 @@
 
                                     NOVAFLOW
                      High-Velocity Data & Stream Language
-                                 Version 1.3.1-stable
+                                 Version 1.3.3-stable.5
 ------------------------------------------------------------
 
 1. OVERVIEW
