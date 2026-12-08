@@ -11,3 +11,6 @@ venv/
 .vscode/
 .idea/
  
+# readme file
+.md/
+.INSTALL.md/
