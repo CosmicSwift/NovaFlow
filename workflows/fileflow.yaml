@@ -1,0 +1,12 @@
+novaflow: 2.0
+pipeline: core_task
+
+on: [push, manual]
+
+jobs:
+  run:
+    runtime: nf-latest
+    steps:
+      - uses: nf/checkout
+      - run: nf build && nf test
+      
