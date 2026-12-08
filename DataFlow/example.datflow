@@ -1,0 +1,15 @@
+<include dataflow>
+<import from WebGameDB>
+<download metadata from 2016 to 2026>
+SOURCE live_stream = WebGameDB.stream(game="slither.io", metric="concurrent_players")
+SOURCE hist_meta   = WebGameDB.cache(game="slither.io", range="2016..2026")
+NODE baseline      = hist_meta |> aggregate(fn="rolling_avg", window="10y")
+NODE live_clean    = live_stream |> filter(status == "active" && count > 0)
+NODE enriched      = join(live_clean, baseline, on="region_id")
+NODE delta_calc    = enriched |> map(diff = count - baseline.avg, pct = (diff / baseline.avg) * 100)
+NODE spike_detect  = delta_calc |> branch(if: pct > 25.0, tag: "PLAYER_SURGE", else: "NORMAL")
+NODE batch_window  = spike_detect |> window(tumbling="5s") |> reduce(sum(count), max(pct))
+SINK telemetry_out = batch_window |> emit(target="stdout", format="json")
+PIPELINE run_slither_crunch = [live_stream, hist_meta] -> batch_window -> telemetry_out
+EXECUTE run_slither_crunch(mode="realtime", threads=4)
+  
