@@ -7,4 +7,6 @@ tags::list = ["security", "xor", "novaflow"]
 node_config::obj = {
   max_threads::int = 8
   timeout_ms::int = 500
+  }
+ }
 }
