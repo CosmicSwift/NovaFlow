@@ -1,0 +1,60 @@
+//- NovaDigits: Mathematical Digit-Count Selector & Validator for NovaFlow (.nvf)
+-
+  // Configuration: Target number to evaluate and allowed digit count (1 to 100)
+  var targetNumber = "42718";
+  var digitSelector = 5; // Set selector from 1 to 100
+
+  // Strip non-digit characters (e.g., decimal points or negative signs) to count pure digits
+  var cleanDigits = String(targetNumber).replace(/[^0-9]/g, "");
+  var currentCount = 0;
+
+  // Step-by-step digit counter up to the 1–100 boundary
+  for (var i = 0; i < cleanDigits.length; i++) {
+    if (currentCount < 100) {
+      currentCount++;
+    } else {
+      currentCount++;
+      break;
+    }
+  }
+
+  var isSelectorValid = (digitSelector >= 1 && digitSelector <= 100);
+  var isExactMatch = (isSelectorValid && currentCount === digitSelector);
+  var isExceeded = (isSelectorValid && currentCount > digitSelector);
+
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    title NovaFlow // NovaDigits Counter Engine
+  body
+    section.novaflow-stream(data-module="NovaDigits")
+      h2 NovaDigits Counter Execution
+      
+      //- Preformatted NovaFlow (.nf) output block
+      pre.nf-pulse
+        | pulse NovaDigits.Counter {
+        |   input number ~> "#{targetNumber}"
+        |   input selector ~> #{digitSelector}
+        |   emit counted_digits ~> #{currentCount}
+        
+        if !isSelectorValid
+          |   emit status ~> "INVALID_SELECTOR (Must be 1..100)"
+        else if isExactMatch
+          |   emit status ~> "SUCCEEDED"
+          |   emit message ~> "Exact match: #{currentCount} of #{digitSelector} digits verified."
+        else if isExceeded
+          |   emit status ~> "FAILED"
+          |   emit reason ~> "Digit count (#{currentCount}) exceeds selector limit (#{digitSelector})."
+        else
+          |   emit status ~> "PENDING_UNDERFLOW"
+          |   emit reason ~> "Digit count (#{currentCount}) is below selector target (#{digitSelector})."
+        | }
+
+      //- Interactive HTML UI Selector (1 to 100) for NovaFlow Web Runner
+      form.novadigits-controls
+        label(for="digit-selector") Digit Count Selector (1–100):
+        select#digit-selector(name="digitSelector")
+          - for (var n = 1; n <= 100; n++)
+            option(value=n, selected=(n === digitSelector))= n + (n === 1 ? " Digit" : " Digits")
+            
