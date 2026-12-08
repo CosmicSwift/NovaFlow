@@ -1,0 +1,8 @@
+@nfon 1.0
+agent "AndroidClipse" {
+  skill ui_synth: "material2_dart_generator" -> active
+  skill flow_bind: "novaflow_datflow_compiler" -> active
+  skill apk_build: "golang_headless_packager" -> active
+  skill code_assist: "eclipse_context_refactor" -> standby
+  target: "android_sdk_33"
+}
