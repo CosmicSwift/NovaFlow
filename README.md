@@ -118,5 +118,5 @@ my_novaflow_project/
 
 7. LICENSE
 --------------------------------------------------------------------------------
-NovaFlow is distributed under the MIT License. See LICENSE.txt for details.
+NovaFlow is distributed under the MIT License. See LICENSE.md for details.
 ================================================================================
