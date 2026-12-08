@@ -11,7 +11,7 @@ high-throughput data pipelines, concurrent stream processing, and zero-latency
 system execution. Designed with clean syntax and native pipeline operators, 
 NovaFlow eliminates boilerplate while maintaining predictable memory safety.
 
-File Extension : .nf
+File Extension : .nvf
 
 
 2. KEY FEATURES
