@@ -1,0 +1,58 @@
+{
+  "agent": {
+    "id": "nf-agent-androidclipse-01",
+    "name": "AndroidClipse",
+    "version": "1.0.0",
+    "ecosystem": "NovaFlow",
+    "role": "AI Android IDE & Eclipse-Style Workspace Orchestrator",
+    "status": "active"
+  },
+  "runtime": {
+    "inference_backend": "pytorch",
+    "compiler_service": "golang",
+    "ui_client": "dart-flutter",
+    "target_platform": "android",
+    "min_sdk": 24,
+    "target_sdk": 35
+  },
+  "design_system": {
+    "framework": "material2",
+    "use_material3": false,
+    "ide_layout": "eclipse_classic_dock",
+    "theme": {
+      "primary_swatch": "#3F51B5",
+      "accent_color": "#00BFA5",
+      "surface_elevation": 4
+    }
+  },
+  "capabilities": [
+    {
+      "id": "cap_ui_synth",
+      "name": "Material 2 Layout Synthesizer",
+      "input": "natural_language_prompt",
+      "output": "dart_widget_tree"
+    },
+    {
+      "id": "cap_datflow_bind",
+      "name": "NovaFlow Graph Binder",
+      "input": "ui_state_events",
+      "output": "compiled_datflow_script"
+    },
+    {
+      "id": "cap_apk_package",
+      "name": "Headless APK Builder",
+      "input": "workspace_manifest",
+      "output": "signed_apk_artifact"
+    }
+  ],
+  "pipeline": {
+    "entry_file": "main.datflow",
+    "build_steps": [
+      "parse_prompt_embeddings",
+      "generate_m2_components",
+      "validate_datflow_nodes",
+      "compile_go_bridge",
+      "package_android_apk"
+    ]
+  }
+}
