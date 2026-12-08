@@ -1,4 +1,4 @@
-novaflow: 2.0
+novaflow: 1.4.1
 pipeline: core_task
 
 on: [push, manual]
